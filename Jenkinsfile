@@ -16,8 +16,8 @@ pipeline {
             steps {
                 bat "python --version"
                 bat "pip install --quiet certifi"
-                bat "set SSL_CERT_FILE=%APPDATA%\certifi\certifi\ca-bundle.crt"
-                bat "pip config set global cert %APPDATA%\certifi\certifi\ca-bundle.crt"
+                bat "set SSL_CERT_FILE=%APPDATA%\\certifi\\certifi\\ca-bundle.crt"
+                bat "pip config set global cert %APPDATA%\\certifi\\certifi\\ca-bundle.crt"
             }
         }
 
