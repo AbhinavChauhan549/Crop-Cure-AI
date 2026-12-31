@@ -2,8 +2,12 @@ pipeline {
     agent any
 
     environment {
-        PYTHON_VERSION = '3.11'
+        // Try credentials first, fall back to environment variable
+        // Make sure GOOGLE_API_KEY is set in Jenkins credentials OR as system env var
         GOOGLE_API_KEY = credentials('GOOGLE_API_KEY')
+        if (env.GOOGLE_API_KEY && !GOOGLE_API_KEY) {
+            GOOGLE_API_KEY = env.GOOGLE_API_KEY
+        }
         IMAGE_NAME = 'crop-cure-ai'
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
