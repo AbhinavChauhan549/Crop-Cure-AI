@@ -43,7 +43,9 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                docker.build "${IMAGE_NAME}:${IMAGE_TAG}"
+                script {
+                    docker.build "${IMAGE_NAME}:${IMAGE_TAG}"
+                }
             }
         }
 
@@ -51,9 +53,11 @@ pipeline {
             steps {
                 withCredentials([string(credentialsId: 'dockerhub_username', variable: 'DOCKER_USER')]) {
                     withCredentials([string(credentialsId: 'dockerhub_token', variable: 'DOCKER_TOKEN')]) {
-                        bat "echo '${DOCKER_TOKEN}' | docker login -u '${DOCKER_USER}' --password-stdin"
-                        bat "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
-                        bat "docker push ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                        script {
+                            bat "echo '${DOCKER_TOKEN}' | docker login -u '${DOCKER_USER}' --password-stdin"
+                            bat "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                            bat "docker push ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                        }
                     }
                 }
             }
