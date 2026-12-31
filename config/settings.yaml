@@ -1,0 +1,28 @@
+# Crop Cure AI Configuration
+
+model:
+  name: "EfficientNetB0"
+  input_size: [224, 224]
+  num_classes: 38
+  confidence_threshold: 0.7
+  model_path: "models/efficientnetb0_plantvillage.h5"
+  class_labels_path: "config/class_labels.json"
+
+rag:
+  embedding_model: "all-MiniLM-L6-v2"
+  chroma_dir: "data/chroma_db"
+  top_k: 5
+
+llm:
+  provider: "gemini"
+  model: "gemini-1.5-flash"
+  temperature: 0.3
+  max_tokens: 1000
+  api_key_env: "GOOGLE_API_KEY"
+
+ui:
+  title: "Crop Cure AI - AI Plant Disease Diagnosis"
+  page_icon: "🌱"
+  layout: "wide"
+  max_upload_mb: 10
+  allowed_types: ["jpg", "jpeg", "png", "webp"]

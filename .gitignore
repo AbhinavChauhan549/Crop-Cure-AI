@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytorch_cache/
+.tofucache/
+
+# Environment variables
+.env
+
+# Streamlit
+.streamlit/
+
+# Models and data
+models/
+data/
+logs/
+logs.crop_doctor.log
+
+# Local config
+config/settings.local.json
+
+# Output artifacts
+.streamlit/anonymouse*.html
+
+# IDE specific
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Project specific
+.h5
+```
