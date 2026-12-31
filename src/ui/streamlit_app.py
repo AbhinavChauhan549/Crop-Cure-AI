@@ -13,8 +13,8 @@ import io
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from src.model.inference import load_predictor, Predictor
-from src.agent.graph import run_diagnosis, run_diagnosis_stream
-from src.agent.state import create_initial_state
+from src.agent.nodes import diagnose, retrieve_knowledge, generate_advice, request_clearer, escalate
+from src.agent.state import State, initial_state
 from config import load_config
 
 
@@ -344,18 +344,37 @@ def main():
                             # Run full agent pipeline for treatment advice
                             with st.spinner("Retrieving treatment advice..."):
                                 crop_hint_val = None if crop_hint == "Auto-detect" else crop_hint
-                                final_state = run_diagnosis(
+                                location_hint_val = location_hint if location_hint else None
+
+                                # Run the 5-node LangGraph pipeline
+                                state = State(
                                     image_bytes=img_bytes,
                                     crop_hint=crop_hint_val,
-                                    location_hint=location_hint if location_hint else None,
-                                    confidence_threshold=confidence_threshold
+                                    location_hint=location_hint_val,
+                                    threshold=confidence_threshold,
+                                    needs_clearer=False,
+                                    messages=[]
                                 )
 
-                                advice = final_state.get('treatment_advice')
-                                if advice:
-                                    display_treatment_advice(advice)
+                                # Node 1: Diagnose
+                                state = diagnose_node(state)
+                                if state.get('error'):
+                                    st.error(f"Diagnosis failed: {state['error']}")
+                                elif state.get('needs_clearer'):
+                                    display_low_confidence_message()
                                 else:
-                                    st.info("Treatment advice not available for this condition.")
+                                    # Node 2: Retrieve knowledge
+                                    state = retrieve_knowledge_node(state)
+                                    # Node 3: Generate advice
+                                    state = generate_advice_node(state)
+                                    # Node 4: Check if escalation needed
+                                    state = escalate_node(state)
+                                    # Extract advice from final state
+                                    advice = state.get('advice')
+                                    if advice:
+                                        display_treatment_advice(advice)
+                                    else:
+                                        st.info("Treatment advice not available for this condition.")
 
                     except Exception as e:
                         st.error(f"Diagnosis failed: {str(e)}")
