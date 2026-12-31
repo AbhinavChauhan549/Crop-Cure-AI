@@ -15,13 +15,14 @@ pipeline {
         stage('Setup Python') {
             steps {
                 bat "python --version"
+                bat "pip install --quiet certifi"
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat "pip install -r requirements.txt --quiet --trusted-host pypi.org --index-url https://pypi.org/simple"
-                bat "pip install pytest --quiet --trusted-host pypi.org --index-url https://pypi.org/simple"
+                bat "pip install -r requirements.txt --quiet"
+                bat "pip install pytest --quiet"
             }
         }
 
