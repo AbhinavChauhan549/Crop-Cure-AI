@@ -12,7 +12,7 @@ import io
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from src.model.inference import load_predictor, DiseasePredictor
+from src.model.inference import load_predictor, Predictor
 from src.agent.graph import run_diagnosis, run_diagnosis_stream
 from src.agent.state import create_initial_state
 from config import load_config
@@ -331,9 +331,9 @@ def main():
                             return
 
                         # Get prediction
-                        result = predictor.predict_single(img_bytes)
+                        result = predictor.predict_top(img_bytes)
                         prediction = result['prediction']
-                        meets_threshold = result['meets_threshold']
+                        meets_threshold = result['confident']
 
                         # Display prediction
                         display_prediction_result(prediction, meets_threshold)
