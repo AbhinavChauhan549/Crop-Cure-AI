@@ -81,7 +81,7 @@ pipeline {
             echo "Pipeline completed successfully! Build: ${BUILD_NUMBER}"
         }
         failure {
-            echo "Pipeline failed at stage: ${currentStage}"
+            echo "Pipeline failed"
         }
         always {
             echo "Pipeline execution complete"
