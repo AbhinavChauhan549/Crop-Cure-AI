@@ -16,6 +16,7 @@ pipeline {
             steps {
                 bat "python --version"
                 bat "pip install --upgrade pip"
+                bat "pip install certifi --quiet"
             }
         }
 
