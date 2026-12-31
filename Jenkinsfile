@@ -1,6 +1,3 @@
-# Jenkinsfile for Crop Cure AI
-# CI/CD pipeline for the AI Plant Disease Diagnosis system
-
 pipeline {
     agent any
 
@@ -25,33 +22,27 @@ pipeline {
 
         stage('Setup Python') {
             steps {
-                sh "python3 --version"
-                sh "pip install --upgrade pip"
+                bat "python --version"
+                bat "pip install --upgrade pip"
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                sh "pip install -r requirements.txt --quiet"
-                sh "pip install pytest --quiet"
+                bat "pip install -r requirements.txt --quiet"
+                bat "pip install pytest --quiet"
             }
         }
 
         stage('Lint') {
             steps {
-                sh "python -m pylint src/ --disable=R,C --quiet"
+                bat "python -m pylint src/ --disable=R,C --quiet"
             }
         }
 
         stage('Test') {
             steps {
-                sh "python -m pytest tests/ -v 2>&1 || echo 'No tests directory found, skipping...'"
-            }
-        }
-
-        stage('Lint Code') {
-            steps {
-                sh "python -m pylint src/ --disable=R,C --quiet"
+                bat "python -m pytest tests/ -v 2>&1 || echo 'No tests directory found, skipping...'"
             }
         }
 
@@ -65,9 +56,9 @@ pipeline {
             steps {
                 withCredentials([string(credentialsId: 'dockerhub_username', variable: 'DOCKER_USER')]) {
                     withCredentials([string(credentialsId: 'dockerhub_token', variable: 'DOCKER_TOKEN')]) {
-                        sh "echo '${DOCKER_TOKEN}' | docker login -u '${DOCKER_USER}' --password-stdin"
-                        sh "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
-                        sh "docker push ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                        bat "echo '${DOCKER_TOKEN}' | docker login -u '${DOCKER_USER}' --password-stdin"
+                        bat "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
+                        bat "docker push ${DOCKER_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
                     }
                 }
             }
@@ -75,16 +66,13 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                // Example deployment - adjust for your environment
-                sh "echo 'Deploying...'"
-                // Could call kubectl, helm, or other deployment tools here
+                bat "echo 'Deploying...'"
             }
         }
 
         stage('Verify') {
             steps {
-                // Verify the service is running
-                sh "curl -f http://localhost:8501/_stcore/health || echo 'Service not ready yet'"
+                bat "curl -f http://localhost:8501/_stcore/health || echo 'Service not ready yet'"
             }
         }
     }
@@ -95,12 +83,9 @@ pipeline {
         }
         failure {
             echo "Pipeline failed at stage: ${currentStage}"
-            // Optional: send notification
-            // slackSend(channel: '#alerts', message: "Crop Cure AI pipeline failed: ${currentStage}")
         }
         always {
-            // Cleanup
-            sh "echo 'Pipeline execution complete'"
+            echo "Pipeline execution complete"
         }
     }
 }
