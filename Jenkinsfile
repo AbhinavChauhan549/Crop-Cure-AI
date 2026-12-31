@@ -2,13 +2,8 @@ pipeline {
     agent any
 
     environment {
-        # Python version
         PYTHON_VERSION = '3.11'
-
-        # Google Gemini API key (set in Jenkins credentials)
         GOOGLE_API_KEY = credentials('GOOGLE_API_KEY')
-
-        # Docker image name
         IMAGE_NAME = 'crop-cure-ai'
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
