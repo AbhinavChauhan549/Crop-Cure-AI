@@ -13,7 +13,7 @@ import io
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from src.model.inference import load_predictor, Predictor
-from src.agent.nodes import diagnose, retrieve_knowledge, generate_advice, request_clearer, escalate
+from src.agent.nodes import diagnose as diagnose_node, retrieve_knowledge as retrieve_knowledge_node, generate_advice as generate_advice_node, request_clearer as request_clearer_node, escalate as escalate_node
 from src.agent.state import State, initial_state
 from config import load_config
 
@@ -95,8 +95,8 @@ def get_predictor():
     try:
         return load_predictor(
             model_path="models/efficientnetb0_plantvillage.h5",
-            class_labels_path="config/class_labels.json",
-            confidence_threshold=0.7
+            labels_path="config/class_labels.json",
+            threshold=0.7
         )
     except Exception as e:
         st.error(f"Failed to load model: {e}")
