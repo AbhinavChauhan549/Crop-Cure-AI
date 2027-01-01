@@ -27,6 +27,11 @@ def create_data_generators(data_dir):
 
 def train_model(model, train_gen, val_gen, epochs=2, fine_tune_epochs=1):
     """Train the model."""
+    model.model.compile(
+        optimizer=keras.optimizers.Adam(1e-3),
+        loss='sparse_categorical_crossentropy',
+        metrics=['accuracy']
+    )
     history = model.model.fit(
         train_gen,
         validation_data=val_gen,
@@ -34,8 +39,11 @@ def train_model(model, train_gen, val_gen, epochs=2, fine_tune_epochs=1):
     )
     # Simple fine-tuning
     model.model.trainable = True
-    model.model.compile(optimizer=keras.optimizers.Adam(1e-5),
-                        loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+    model.model.compile(
+        optimizer=keras.optimizers.Adam(1e-5),
+        loss='sparse_categorical_crossentropy',
+        metrics=['accuracy']
+    )
     history_fine = model.model.fit(
         train_gen,
         validation_data=val_gen,

@@ -106,7 +106,6 @@ def run_training(data_dir: str, epochs: int = 20, fine_tune_epochs: int = 10):
     model = PlantDiseaseModel(
         input_shape=(224, 224, 3),
         num_classes=38,
-        model_path="models/efficientnetb0_plantvillage.h5",
         class_labels_path="config/class_labels.json"
     )
 

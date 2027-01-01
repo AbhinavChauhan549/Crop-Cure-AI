@@ -307,7 +307,7 @@ def main():
         with col1:
             st.markdown("### 📷 Uploaded Image")
             image = Image.open(uploaded_file)
-            st.image(image, use_container_width=True)
+            st.image(image, width=400)
 
             # Image info
             st.caption(f"Size: {image.size[0]}×{image.size[1]} | Mode: {image.mode}")
@@ -321,7 +321,7 @@ def main():
             img_bytes = img_bytes.getvalue()
 
             # Run diagnosis
-            if st.button("🔍 Diagnose", type="primary", use_container_width=True):
+            if st.button("🔍 Diagnose", type="primary"):
                 with st.spinner("Analyzing leaf image..."):
                     try:
                         predictor = get_predictor()
